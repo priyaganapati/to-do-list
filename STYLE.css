@@ -1,0 +1,227 @@
+/* Body & Section */
+body {
+    background: #121826;
+    font-family: 'Poppins', sans-serif;
+    color: #E2E8F0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 50px 0;
+    overflow-x: hidden;
+}
+
+/* Particles background */
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* behind content */
+}
+
+/* To-Do Card */
+#todo {
+    background: linear-gradient(145deg, #1e2230, #121826);
+    padding: 40px 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    animation: fadeIn 1s ease forwards;
+}
+
+/* Input & Button */
+#todo input[type="text"] {
+    width: 70%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    margin-right: 10px;
+    font-size: 1rem;
+    background: #0A0E1A;
+    color: #E2E8F0;
+    transition: transform 0.3s ease, border-color 0.3s;
+}
+
+#todo input[type="text"]:focus {
+    transform: scale(1.02);
+    outline: none;
+    border-color: #FF4F9A;
+}
+
+#todo button {
+    padding: 14px 22px;
+    background: #FF4F9A;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(255,79,154,0.3);
+}
+
+#todo button:hover {
+    background: #F472B6;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255,79,154,0.5);
+}
+
+/* Task List */
+
+#task-list {
+    list-style: none;
+    margin-top: 25px;
+    padding: 0;
+    max-height: 400px;       /* Limit height */
+    overflow-y: auto;        /* Scroll when too many tasks */
+    scrollbar-width: thin;    /* For Firefox */
+}
+
+#task-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+#task-list::-webkit-scrollbar-thumb {
+    background: #FF4F9A;
+    border-radius: 4px;
+}
+
+#task-list {
+    list-style: none;
+    margin-top: 25px;
+    padding: 0;
+}
+
+#task-list li {
+    background: linear-gradient(135deg, #1c2030, #141820);
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between; /* task text on left, button on right */
+    align-items: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    color: #E2E8F0;
+}
+
+#task-list li:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(255,79,154,0.2);
+}
+
+/* Delete Button */
+#task-list li button {
+    background: #FF4F9A;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-left: 15px; /* ensures spacing from task text */
+}
+
+/* Keep delete click separate from task completion */
+#task-list li button {
+    pointer-events: auto;
+}
+
+
+/*#task-list li {
+    background: linear-gradient(135deg, #1c2030, #141820);
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#task-list li:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(255,79,154,0.2);
+}*/
+
+/* Completed Animation */
+#task-list li.completed {
+    text-decoration: line-through;
+    color: #F472B6;
+    opacity: 0.7;
+    transform: scale(1.05);
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+/* Delete Button 
+#task-list li button {
+    background: #FF4F9A;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#task-list li button:hover {
+    background: #F472B6;
+} 
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* Score container popup styling */
+#score-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: #1E293B;
+    padding: 30px 25px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    color: #E2E8F0;
+    text-align: center;
+    width: 300px;
+    z-index: 2000;
+    transition: transform 0.3s ease;
+}
+
+#score-container.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+#score-container h2 {
+    color: #FF4F9A;
+    margin-bottom: 15px;
+}
+
+#scoreboard {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+#score-container button {
+    padding: 10px 25px;
+    background: #FF4F9A;
+    color: #121826;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+#score-container button:hover {
+    background: #F472B6;
+    transform: scale(1.05);
+}
